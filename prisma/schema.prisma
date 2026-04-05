@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Feedback {
+  id                  String    @id @default(uuid())
+  content             String
+  contentHash         String    @unique
+  status              String    @default("RECEIVED")
+  rawResponse         String?
+  analysisResult      Json?
+  traceJson           Json?
+  errorMessage        String?
+  latencyMs           Int?
+  totalCachedTokens   Int?
+  totalInputTokens    Int?
+  totalOutputTokens   Int?
+  observabilityJson   Json?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  completedAt         DateTime?
+}
